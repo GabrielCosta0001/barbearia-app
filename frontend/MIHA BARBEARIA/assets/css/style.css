@@ -1,0 +1,239 @@
+/* ======== BASE GERAL ======== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: url(../img/photo-1621605815971-fbc98d665033.avif) center/cover fixed no-repeat;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ======== CABEÇALHO ======== */
+header {
+  background: #111;
+  padding: 20px 0;
+  text-align: center;
+  border-bottom: 2px solid #c19b59;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+header h1 {
+  font-size: 2.4rem;
+  color: #c19b59;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+/* ======== MENU ======== */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #f0e6d2;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.1rem;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #c19b59;
+  text-shadow: 0 0 8px #c19b59;
+}
+
+/* ======== CONTEÚDO PRINCIPAL ======== */
+main {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  min-height: 80vh;
+}
+
+section {
+  max-width: 600px;
+}
+
+main h2 {
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+  color: #f0e6d2;
+  text-shadow: 1px 1px 4px #000;
+}
+
+main p {
+  font-size: 1.2rem;
+  color: #ddd;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+/* ======== BOTÕES ======== */
+.botoes {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+a.btn-cadastrar,
+a.btn-login,
+button {
+  display: inline-block;
+  padding: 15px 40px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  transition: 0.3s;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Botão dourado (principal) */
+.btn-cadastrar {
+  background-color: #c19b59;
+  color: #111;
+}
+
+.btn-cadastrar:hover {
+  background-color: #d4ad6d;
+  transform: scale(1.05);
+}
+
+/* Botão contorno */
+.btn-login {
+  background-color: transparent;
+  border: 2px solid #c19b59;
+  color: #c19b59;
+}
+
+.btn-login:hover {
+  background-color: #c19b59;
+  color: #111;
+  transform: scale(1.05);
+}
+
+/* ======== FORMULÁRIOS (cadastro e login) ======== */
+form {
+  background: rgba(0, 0, 0, 0.75);
+  padding: 40px;
+  border-radius: 20px;
+  max-width: 400px;
+  width: 100%;
+  margin: auto;
+  text-align: left;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+}
+
+form label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 1.1rem;
+  color: #f5f5f5;
+  font-weight: 500;
+}
+
+form input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  background-color: #222;
+  color: #fff;
+  outline: none;
+  transition: 0.3s;
+}
+
+form input:focus {
+  border: 2px solid #c19b59;
+  box-shadow: 0 0 10px #c19b59;
+}
+
+form input::placeholder {
+  color: #999;
+}
+
+form input[type="submit"],
+form button {
+  background-color: #c19b59;
+  color: #111;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  padding: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+  width: 100%;
+}
+
+form input[type="submit"]:hover,
+form button:hover {
+  background-color: #d4ad6d;
+  transform: scale(1.03);
+}
+
+/* Mensagem de sucesso */
+.mensagem-sucesso {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* ======== RODAPÉ ======== */
+footer {
+  background-color: #111;
+  text-align: center;
+  padding: 18px;
+  border-top: 1px solid #c19b59;
+  font-size: 1rem;
+  color: #bbb;
+}
+
+/* ======== RESPONSIVIDADE ======== */
+@media (max-width: 700px) {
+  header h1 {
+    font-size: 1.8rem;
+  }
+
+  main h2 {
+    font-size: 1.7rem;
+  }
+
+  main p {
+    font-size: 1rem;
+  }
+
+  form {
+    padding: 30px;
+  }
+
+  form input {
+    padding: 12px;
+    font-size: 1rem;
+  }
+
+  a.btn-cadastrar,
+  a.btn-login {
+    width: 100%;
+    max-width: 300px;
+  }
+
+}

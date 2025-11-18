@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Barbearia Estilo</title>
+
+  <!-- Estilos gerais -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header>
+    <h1>Barbearia Estilo</h1>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main>
+    <section class="login">
+      <h2>Entrar</h2>
+      <p>Faça login para continuar</p>
+
+      <!-- FORMULÁRIO DE LOGIN -->
+      <form id="formLogin">
+
+        <!-- Campo de email -->
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" placeholder="seuemail@exemplo.com" required />
+
+        <!-- Campo de senha -->
+        <label for="senha">Senha:</label>
+        <input type="password" id="senha" placeholder="Digite sua senha" required />
+
+        <!-- Botão -->
+        <button type="submit" class="btn-cadastrar">Entrar</button>
+
+        <br><br>
+
+        <!-- Voltar -->
+        <a href="index.html" class="btn-cadastrar">Voltar</a>
+      </form>
+
+      <!-- Mensagens de erro/sucesso -->
+      <p id="mensagemLogin"></p>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>&copy; 2025 Barbearia Estilo</p>
+  </footer>
+
+  <!-- SCRIPT DO LOGIN -->
+  <script>
+
+    // Pegando o formulário e a área de mensagens
+    const form = document.getElementById("formLogin");
+    const msg  = document.getElementById("mensagemLogin");
+
+    // Evento quando o usuário clica em "Entrar"
+    form.addEventListener("submit", async (e) => {
+
+      // Impede que a página recarregue
+      e.preventDefault();
+
+      // Pegando os valores dos inputs
+      const email = document.getElementById("email").value.trim();
+      const senha = document.getElementById("senha").value.trim();
+
+      // Se faltar algum campo → erro
+      if (!email || !senha)
+        return mostrarMensagem("⚠️ Preencha todos os campos.", "red");
+
+      try {
+
+        // Enviando os dados para a API
+        const resposta = await fetch("https://localhost:7088/api/Login/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, senha })
+        });
+
+        // Login correto
+        if (resposta.ok) {
+
+          mostrarMensagem("✅ Login realizado com sucesso!", "green");
+
+          // Salvando quem fez login (para proteger páginas)
+          localStorage.setItem("usuarioLogado", email);
+
+          // Redireciona imediatamente
+          window.location.href = "servicos.html";
+        }
+
+        // Login incorreto (senha ou email)
+        else if (resposta.status === 401) {
+          mostrarMensagem("❌ Email ou senha incorretos!", "red");
+        }
+
+        // Outro erro
+        else {
+          mostrarMensagem("⚠️ Erro ao realizar login. Tente novamente.", "red");
+        }
+
+      } catch (erro) {
+
+        // Caso a API esteja offline ou impossível de acessar
+        mostrarMensagem("🚨 Erro ao conectar com o servidor.", "red");
+      }
+
+    });
+
+    // Função para exibir mensagens na tela
+    function mostrarMensagem(texto, cor) {
+      msg.textContent = texto;
+      msg.style.color = cor;
+    }
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Serviços - Barbearia Estilo</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<script>
+  const usuario = localStorage.getItem("usuarioLogado");
+  if (!usuario) {
+    alert("⚠️ Você precisa fazer login primeiro!");
+    window.location.href = "entrar.html";
+  }
+</script>
+
+<header>
+  <h1>💈 Barbearia Estilo</h1>
+</header>
+
+<main>
+  <section class="servicos">
+    <h2>Escolha um dos nossos serviços</h2>
+    <p>Confira abaixo todos os serviços disponíveis em nossa barbearia:</p>
+
+    <ul class="lista-servicos">
+      <li><a href="#">💇 Corte masculino clássico</a></li>
+      <li><a href="#">✂️ Corte degradê (fade)</a></li>
+      <li><a href="#">🧔 Barba completa</a></li>
+      <li><a href="#">🪒 Barba com navalha</a></li>
+      <li><a href="#">💈 Corte e barba combo</a></li>
+      <li><a href="#">🧴 Hidratação capilar</a></li>
+      <li><a href="#">🌿 Limpeza facial masculina</a></li>
+      <li><a href="#">💆 Massagem relaxante</a></li>
+      <li><a href="#">🔥 Sobrancelha na pinça ou navalha</a></li>
+      <li><a href="#">🪮 Tintura ou camuflagem dos fios</a></li>
+      <li><a href="#">💆 Corte infantil</a></li>
+      <li><a href="#">🧖‍♂️ Pacote Premium (Corte + Barba + Hidratação + Massagem)</a></li>
+    </ul>
+  </section>
+</main>
+
+</body>
+</html>
+
+
+
+
+
+  <!-- Rodapé 
+  <footer>
+    <p>&copy; 2025 Barbearia Estilo | Todos os direitos reservados</p>
+  </footer>
+<script>
+  // Impede acesso sem login
+  const usuario = localStorage.getItem("usuarioLogado");
+  if (!usuario) {
+    alert("⚠️ Você precisa fazer login primeiro!");
+    window.location.href = "login.html";
+  }
+</script>
+-->
